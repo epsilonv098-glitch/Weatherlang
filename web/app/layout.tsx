@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Source_Sans_3({ subsets: ["latin"] });
+const head = Source_Serif_4({ subsets: ["latin"], variable: "--font-head" });
 
 export const metadata: Metadata = {
   title: "Cebu Pulse",
@@ -15,7 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${sans.className} ${head.variable}`}>
         <Nav />
         <main className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:pb-12">
           {children}
