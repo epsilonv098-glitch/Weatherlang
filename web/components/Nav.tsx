@@ -13,23 +13,23 @@ const TABS = [
 
 export default function Nav() {
   const path = usePathname();
-  const [light, setLight] = useState(false);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem("theme") === "light") {
-        document.documentElement.dataset.theme = "light";
-        setLight(true);
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        setDark(true);
       }
     } catch {}
   }, []);
 
   function toggleTheme() {
-    const next = !light;
-    setLight(next);
-    document.documentElement.dataset.theme = next ? "light" : "dark";
+    const next = !dark;
+    setDark(next);
+    document.documentElement.dataset.theme = next ? "dark" : "light";
     try {
-      localStorage.setItem("theme", next ? "light" : "dark");
+      localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}
   }
 
@@ -37,22 +37,22 @@ export default function Nav() {
 
   return (
     <>
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-5">
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-[var(--border)] px-4 pb-3 pt-5">
         <div>
-          <Link href="/" className="text-xl font-semibold tracking-tight">Cebu Pulse</Link>
-          <p className="text-sm text-[var(--muted)]">Live data for the Queen City of the South</p>
+          <Link href="/" className="font-[family-name:var(--font-head)] text-2xl font-bold">Cebu Pulse</Link>
+          <p className="text-sm text-[var(--muted)]">Weather, air and sea conditions across Cebu</p>
         </div>
-        <nav aria-label="Main" className="hidden gap-1 sm:flex">
+        <nav aria-label="Main" className="hidden gap-5 sm:flex">
           {TABS.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
-              className={`rounded-xl px-3 py-2 text-sm transition-colors hover:bg-[var(--card)] ${active(href) ? "bg-[var(--card)] font-medium" : "text-[var(--muted)]"}`}>
+              className={`border-b-2 py-2 ${active(href) ? "border-[var(--ink)] font-semibold" : "border-transparent text-[var(--muted)]"}`}>
               {label}
             </Link>
           ))}
         </nav>
-        <button onClick={toggleTheme} aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+        <button onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
           className="rounded-xl border border-[var(--border)] p-2 transition-colors hover:bg-[var(--card)]">
-          {light ? <Moon size={18} /> : <Sun size={18} />}
+          {dark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </header>
 
