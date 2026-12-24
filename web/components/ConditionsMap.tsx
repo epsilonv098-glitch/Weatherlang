@@ -11,7 +11,13 @@ export default function ConditionsMap({ locations, mode }: { locations: Loc[]; m
 
   useEffect(() => {
     if (!el.current || map.current) return;
-    const m = L.map(el.current, { scrollWheelZoom: false }).setView([10.45, 123.95], 9);
+    const m = L.map(el.current, {
+      scrollWheelZoom: false,
+      minZoom: 8, // stops zooming out to repeated world maps
+      zoomSnap: 0.25,
+      maxBounds: [[8.2, 121.2], [12.6, 126.8]], // keeps panning near Cebu
+      maxBoundsViscosity: 1,
+    }).fitBounds([[9.45, 123.3], [11.4, 124.2]]);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap contributors",
@@ -42,7 +48,7 @@ export default function ConditionsMap({ locations, mode }: { locations: Loc[]; m
       ref={el}
       role="application"
       aria-label="Map of Cebu showing current conditions by place"
-      className="h-[55vh] min-h-[340px] w-full overflow-hidden rounded-2xl border border-[var(--border)]"
+      className="h-[55vh] min-h-[340px] w-full lg:h-[75vh] overflow-hidden rounded-2xl border border-[var(--border)]"
     />
   );
 }
